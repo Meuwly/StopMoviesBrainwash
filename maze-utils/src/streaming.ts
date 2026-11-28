@@ -9,7 +9,9 @@ import type { VideoID } from "./video";
 export enum StreamingPlatform {
     Netflix = "netflix",
     PrimeVideo = "prime",
-    DisneyPlus = "disney"
+    DisneyPlus = "disney",
+    // Stremio uses IMDb IDs, shared with the Stremio addon (stremio-addon/)
+    Stremio = "imdb"
 }
 
 /**
@@ -34,6 +36,7 @@ export function getStreamingPlatform(url?: string): StreamingPlatform | null {
     if (host === "netflix.com" || host.endsWith(".netflix.com")) return StreamingPlatform.Netflix;
     if (host === "disneyplus.com" || host.endsWith(".disneyplus.com")) return StreamingPlatform.DisneyPlus;
     if (host === "primevideo.com" || host.endsWith(".primevideo.com")) return StreamingPlatform.PrimeVideo;
+    if (host === "web.stremio.com") return StreamingPlatform.Stremio;
     if (AMAZON_HOST_REGEX.test(host) && path.startsWith("/gp/video/")) return StreamingPlatform.PrimeVideo;
 
     return null;
@@ -56,8 +59,11 @@ export function getStreamingVideoID(url?: string): VideoID | null {
     if (!platform) return null;
 
     let path: string;
+    let hash: string;
     try {
-        path = new URL(url).pathname;
+        const urlObject = new URL(url);
+        path = urlObject.pathname;
+        hash = urlObject.hash;
     } catch (e) {
         return null;
     }
@@ -72,6 +78,23 @@ export function getStreamingVideoID(url?: string): VideoID | null {
             // https://www.disneyplus.com/video/<id> or /play/<id>
             const id = path.match(/\/(?:video|play)\/([A-Za-z0-9-]+)/)?.[1];
             return id ? `${platform}-${id}` as VideoID : null;
+        }
+        case StreamingPlatform.Stremio: {
+            // https://web.stremio.com/#/player/<stream>/<transport>/<transport>/<type>/<id>/<videoId>
+            // videoId: "tt0111161" (movie) or "tt0903747:1:3" (episode)
+            const parts = hash.match(/^#\/player\/[^/]*\/[^/]*\/[^/]*\/[^/]*\/[^/]*\/([^/?]+)/);
+            if (!parts) return null;
+
+            let videoId: string;
+            try {
+                videoId = decodeURIComponent(parts[1]);
+            } catch (e) {
+                return null;
+            }
+
+            const match = videoId.match(/^(tt\d{1,10})(?::(\d{1,4}):(\d{1,5}))?$/);
+            if (!match) return null;
+            return `${platform}-${match[1]}${match[2] ? `-s${Number(match[2])}e${Number(match[3])}` : ""}` as VideoID;
         }
         case StreamingPlatform.PrimeVideo: {
             // https://www.primevideo.com/detail/<ASIN>/ or https://www.amazon.fr/gp/video/detail/<ASIN>/

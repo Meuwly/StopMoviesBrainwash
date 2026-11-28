@@ -1,0 +1,14 @@
+{
+  "name": "stopmoviesbrainwash-stremio-addon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Addon Stremio : alertes avant les scènes de propagande et de nudité",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

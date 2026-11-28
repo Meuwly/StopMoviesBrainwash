@@ -86,6 +86,7 @@ const STREAMING_MATCHES = [
     "https://www.netflix.com/*",
     "https://www.disneyplus.com/*",
     "https://www.primevideo.com/*",
+    "https://web.stremio.com/*",
     ...AMAZON_DOMAINS.map((domain) => `https://www.amazon.${domain}/gp/video/*`)
 ];
 const NETFLIX_MATCHES = ["https://www.netflix.com/*"];

@@ -10,6 +10,17 @@ services:
     expose:
       - "8080"
 
+  stremio-addon:
+    build: ../stremio-addon
+    restart: unless-stopped
+    environment:
+      - SB_SERVER=http://sb-server:8080
+      - PUBLIC_URL=https://${DOMAIN}/stremio
+    expose:
+      - "7000"
+    depends_on:
+      - sb-server
+
   caddy:
     image: caddy:2
     restart: unless-stopped
@@ -24,6 +35,7 @@ services:
       - caddy-config:/config
     depends_on:
       - sb-server
+      - stremio-addon
 
 volumes:
   caddy-data:

@@ -41,6 +41,13 @@ describe("Streaming platforms", () => {
         expect(getStreamingVideoID(url)).toBe("prime-0KRGHGZCHKS920ZQGY5LBRF7MA-s2e5");
     });
 
+    it("Stremio ID (same format as the Stremio addon)", () => {
+        expect(getStreamingVideoID("https://web.stremio.com/#/player/abc/x/y/movie/tt0111161/tt0111161")).toBe("imdb-tt0111161");
+        expect(getStreamingVideoID("https://web.stremio.com/#/player/abc/x/y/series/tt0903747/tt0903747%3A1%3A3")).toBe("imdb-tt0903747-s1e3");
+        expect(getStreamingVideoID("https://web.stremio.com/#/player/abc/x/y/series/kitsu%3A1/kitsu%3A1%3A2")).toBeNull();
+        expect(getStreamingVideoID("https://web.stremio.com/#/discover")).toBeNull();
+    });
+
     it("Server service", () => {
         expect(isStreamingVideoID("netflix-81234567")).toBe(true);
         expect(isStreamingVideoID("dQw4w9WgXcQ")).toBe(false);

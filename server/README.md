@@ -58,6 +58,22 @@ Test : ouvre `https://TON-DOMAINE/api/status` dans ton navigateur. Tu dois voir 
 Dans le projet de l'extension, ouvre `config.json` (copie de `config.json.example`) et remplace
 `https://sb.example.com` par `https://TON-DOMAINE`. Puis reconstruis l'extension.
 
+## 5. Addon Stremio
+
+Il est lancé en même temps que le serveur.
+
+Dans Stremio : **Addons** → colle cette adresse dans la barre de recherche :
+
+```
+https://TON-DOMAINE/stremio/manifest.json
+```
+
+Pendant un film : choisis le sous-titre **StopMoviesBrainwash**.
+Avant une scène, tu verras « ⚠ Nudité dans 5 s — Avance à 1:23:45 ».
+
+Un addon Stremio ne peut pas sauter une scène tout seul. Il prévient seulement.
+Pour **marquer** une scène : utilise l'extension sur https://web.stremio.com.
+
 ## Mettre à jour le serveur
 
 ```bash
