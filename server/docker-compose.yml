@@ -1,0 +1,30 @@
+# Serveur StopMoviesBrainwash (basé sur le serveur open-source SponsorBlock)
+# Mode d'emploi : voir server/README.md
+services:
+  sb-server:
+    build: ./SponsorBlockServer
+    restart: unless-stopped
+    volumes:
+      - ./config.json:/usr/src/app/config.json:ro
+      - ./data:/usr/src/app/data
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - DOMAIN=${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - sb-server
+
+volumes:
+  caddy-data:
+  caddy-config:

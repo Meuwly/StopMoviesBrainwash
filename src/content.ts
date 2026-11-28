@@ -50,6 +50,7 @@ import { asyncRequestToServer } from "./utils/requests";
 import { isMobileControlsOpen } from "./utils/mobileUtils";
 import { defaultPreviewTime } from "./utils/constants";
 import { onVideoPage } from "../maze-utils/src/pageInfo";
+import { getServerServiceForVideoID } from "../maze-utils/src/streaming";
 import { getSegmentsForVideo } from "./utils/segmentData";
 import { getCategoryDefaultSelection, getCategorySelection } from "./utils/skipRule";
 import { getSkipProfileBool, getSkipProfileIDForTab, hideTooShortSegments, setCurrentTabSkipProfile } from "./utils/skipProfiles";
@@ -2513,6 +2514,7 @@ async function sendSubmitMessage(): Promise<boolean> {
             segments: sponsorTimesSubmitting,
             videoDuration: getVideoDuration(),
             userAgent: extensionUserAgent(),
+            ...(getServerServiceForVideoID(getVideoID()) ? { service: getServerServiceForVideoID(getVideoID()) } : {}),
         });
     } catch (e) {
         console.error("[SB] Caught error while attempting to submit segments", e);
