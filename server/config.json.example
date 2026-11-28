@@ -1,0 +1,30 @@
+{
+    "port": 8080,
+    "mode": "production",
+    "globalSalt": "REMPLACE_MOI_PAR_UNE_LONGUE_CHAINE_ALEATOIRE",
+    "adminUserID": "",
+    "behindProxy": "X-Forwarded-For",
+    "db": "./data/sponsorTimes.db",
+    "privateDB": "./data/private.db",
+    "createDatabaseIfNotExist": true,
+    "schemaFolder": "./databases",
+    "dbSchema": "./databases/_sponsorTimes.db.sql",
+    "privateDBSchema": "./databases/_private.db.sql",
+    "categoryList": ["propaganda", "nudity", "sponsor", "selfpromo", "exclusive_access", "interaction", "intro", "outro", "preview", "hook", "music_offtopic", "filler", "poi_highlight", "chapter"],
+    "categorySupport": {
+        "propaganda": ["skip", "mute"],
+        "nudity": ["skip", "mute"],
+        "sponsor": ["skip", "mute", "full"],
+        "selfpromo": ["skip", "mute", "full"],
+        "exclusive_access": ["full"],
+        "interaction": ["skip", "mute"],
+        "intro": ["skip", "mute"],
+        "outro": ["skip", "mute"],
+        "preview": ["skip", "mute"],
+        "hook": ["skip", "mute"],
+        "filler": ["skip", "mute"],
+        "music_offtopic": ["skip"],
+        "poi_highlight": ["poi"],
+        "chapter": ["chapter"]
+    }
+}

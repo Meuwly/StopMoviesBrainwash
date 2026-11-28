@@ -5,6 +5,7 @@ import * as CompileConfig from "../../config.json";
 import { ActionTypes, SponsorSourceType, SponsorTime, VideoID } from "../types";
 import { getHashParams } from "./pageUtils";
 import { asyncRequestToServer } from "./requests";
+import { getServerServiceForVideoID } from "../../maze-utils/src/streaming";
 import { extensionUserAgent } from "../../maze-utils/src";
 import { logRequest, serializeOrStringify } from "../../maze-utils/src/background-request-proxy";
 
@@ -58,6 +59,8 @@ async function fetchSegmentsForVideo(videoID: VideoID): Promise<SegmentResponse>
     const extraRequestData: Record<string, unknown> = {};
     const hashParams = getHashParams();
     if (hashParams.requiredSegment) extraRequestData.requiredSegment = hashParams.requiredSegment;
+    const service = getServerServiceForVideoID(videoID);
+    if (service) extraRequestData.service = service;
 
     const hashPrefix = (await getHash(videoID, 1)).slice(0, 5) as VideoID & HashedValue;
     const hasDownvotedSegments = !!Config.local.downvotedSegments[hashPrefix.slice(0, 4)];

@@ -1,3 +1,13 @@
+# StopMoviesBrainwash
+
+Fork de SponsorBlock pour sauter les scènes de **propagande** et de **nudité**.
+
+- Sites : Netflix, Prime Video, Disney+ et YouTube.
+- Serveur : à héberger soi-même, voir [server/README.md](server/README.md).
+- Avant de construire : copier `config.json.example` en `config.json` et mettre l'adresse de ton serveur.
+
+---
+
 <p align="center">
   <a href="https://sponsor.ajay.app"><img src="public/icons/LogoSponsorBlocker256px.png" alt="Logo"></img></a>
 

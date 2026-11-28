@@ -1,9 +1,11 @@
 {
-    "serverAddress": "https://sponsor.ajay.app",
-    "testingServerAddress": "https://sponsor.ajay.app/test",
-    "serverAddressComment": "This specifies the default SponsorBlock server to connect to",
-    "categoryList": ["sponsor", "selfpromo", "exclusive_access", "interaction", "poi_highlight", "intro", "outro", "preview", "hook", "filler", "chapter", "music_offtopic"],
+    "serverAddress": "https://sb.example.com",
+    "testingServerAddress": "https://sb.example.com/test",
+    "serverAddressComment": "Address of your own server (see server/README.md). Replace sb.example.com by your VPS domain.",
+    "categoryList": ["propaganda", "nudity", "sponsor", "selfpromo", "exclusive_access", "interaction", "poi_highlight", "intro", "outro", "preview", "hook", "filler", "chapter", "music_offtopic"],
     "categorySupport": {
+        "propaganda": ["skip", "mute"],
+        "nudity": ["skip", "mute"],
         "sponsor": ["skip", "mute", "full"],
         "selfpromo": ["skip", "mute", "full"],
         "exclusive_access": ["full"],

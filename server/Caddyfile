@@ -1,0 +1,13 @@
+# HTTPS automatique (certificat Let's Encrypt)
+{$DOMAIN} {
+    encode gzip
+
+    # Addon Stremio : https://DOMAINE/stremio/manifest.json
+    handle_path /stremio/* {
+        reverse_proxy stremio-addon:7000
+    }
+
+    handle {
+        reverse_proxy sb-server:8080
+    }
+}

@@ -66,6 +66,8 @@ class BuildManifest {
             }
         }
 
+        addStreamingSupport(manifest, manifest.manifest_version === 3, this.options.browser.toLowerCase());
+
         if (this.options.autoupdate === true && this.options.browser.toLowerCase() === "firefox") {
             manifest.browser_specific_settings.gecko.update_url = `https://${owner.toLowerCase()}.github.io/${repo_name}/updates.json`;
         }
@@ -75,6 +77,52 @@ class BuildManifest {
 
         fs.mkdirSync(distFolder, {recursive: true});
         fs.writeFileSync(distManifestFile, result);
+    }
+}
+
+// Streaming platforms supported by the content script
+const AMAZON_DOMAINS = ["com", "fr", "de", "co.uk", "es", "it", "nl", "se", "pl", "com.be", "ca", "com.mx", "com.br", "co.jp", "in", "com.au"];
+const STREAMING_MATCHES = [
+    "https://www.netflix.com/*",
+    "https://www.disneyplus.com/*",
+    "https://www.primevideo.com/*",
+    "https://web.stremio.com/*",
+    ...AMAZON_DOMAINS.map((domain) => `https://www.amazon.${domain}/gp/video/*`)
+];
+const NETFLIX_MATCHES = ["https://www.netflix.com/*"];
+
+function getServerOrigin() {
+    const configFile = fs.existsSync(path.resolve(__dirname, "../config.json")) ? "../config.json" : "../config.json.example";
+    const { serverAddress } = require(configFile);
+    try {
+        return new URL(serverAddress).origin + "/*";
+    } catch (e) {
+        return null;
+    }
+}
+
+function addStreamingSupport(manifest, isManifestV3, browser) {
+    const isolatedScript = manifest.content_scripts.find((script) => script.js.includes("./js/content.js"));
+    isolatedScript.matches = [...new Set([...isolatedScript.matches, ...STREAMING_MATCHES])];
+
+    const serverOrigin = getServerOrigin();
+    const hostPermissions = [...STREAMING_MATCHES, ...(serverOrigin ? [serverOrigin] : [])];
+    if (isManifestV3) {
+        manifest.host_permissions = [...new Set([...(manifest.host_permissions ?? []), ...hostPermissions])];
+    } else {
+        manifest.permissions = [...new Set([...(manifest.permissions ?? []), ...hostPermissions])];
+    }
+
+    // Page script used to seek on Netflix (Firefox uses wrappedJSObject instead)
+    if (isManifestV3 && browser !== "safari"
+            && !manifest.content_scripts.some((script) => script.js.includes("./js/streamingPage.js"))) {
+        manifest.content_scripts.push({
+            world: "MAIN",
+            js: ["./js/streamingPage.js"],
+            matches: NETFLIX_MATCHES,
+            all_frames: false,
+            run_at: "document_start"
+        });
     }
 }
 

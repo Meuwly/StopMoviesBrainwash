@@ -135,6 +135,10 @@ interface SBConfig {
         "preview-poi_highlight": PreviewBarOption;
         "filler": PreviewBarOption;
         "preview-filler": PreviewBarOption;
+        "propaganda": PreviewBarOption;
+        "preview-propaganda": PreviewBarOption;
+        "nudity": PreviewBarOption;
+        "preview-nudity": PreviewBarOption;
     };
 }
 
@@ -468,6 +472,12 @@ const syncDefaults = {
     upvoteKeybind: { key: "g", shift: true },
 
     categorySelections: [{
+        name: "propaganda" as Category,
+        option: CategorySkipOption.AutoSkip
+    }, {
+        name: "nudity" as Category,
+        option: CategorySkipOption.AutoSkip
+    }, {
         name: "sponsor" as Category,
         option: CategorySkipOption.AutoSkip
     }, {
@@ -583,6 +593,22 @@ const syncDefaults = {
         },
         "preview-filler": {
             color: "#2E0066",
+            opacity: "0.7"
+        },
+        "propaganda": {
+            color: "#E8590C",
+            opacity: "0.9"
+        },
+        "preview-propaganda": {
+            color: "#7A2E06",
+            opacity: "0.7"
+        },
+        "nudity": {
+            color: "#D6336C",
+            opacity: "0.9"
+        },
+        "preview-nudity": {
+            color: "#6E1A37",
             opacity: "0.7"
         },
         "chapter": {
